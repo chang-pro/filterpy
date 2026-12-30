@@ -591,8 +591,8 @@ class UnscentedKalmanFilter(object):
 
             zs = [t + random.randn()*4 for t in range (40)]
 
-            (mu, cov, _, _) = ukf.batch_filter(zs, dts=dts)
-            (xs, Ps, Ks) = ukf.rts_smoother(mu, cov)
+            (mu, cov) = ukf.batch_filter(zs, dts=dts)
+            (xs, Ps, Ks) = ukf.rts_smoother(mu, cov, dts=dts)
 
         """
         #pylint: disable=too-many-arguments
@@ -689,8 +689,8 @@ class UnscentedKalmanFilter(object):
 
             zs = [t + random.randn()*4 for t in range (40)]
 
-            (mu, cov, _, _) = kalman.batch_filter(zs)
-            (x, P, K) = rts_smoother(mu, cov, fk.F, fk.Q)
+            (mu, cov) = ukf.batch_filter(zs)
+            (x, P, K) = ukf.rts_smoother(mu, cov)
         """
         #pylint: disable=too-many-locals, too-many-arguments
 
